@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anis Umar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&family=Fraunces:opsz,wght@9..144,900&display=swap">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Layout: dark, image-led portfolio. Big mockup covers carry each case study; short text sits beside them. */
+:root{
+  --bg:#1B1C1E; --surface:#232528; --raise:#2B2D31; --ink:#EEF0E8; --muted:#A5A99E; --line:#37393E;
+  --accent:#C6F24E; --accent-ink:#161A08; --mock:#0F1011;
+  --display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;flex-wrap:wrap}
+nav .brand{font-family:var(--display);font-weight:700;font-size:20px;text-decoration:none}
+nav .links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--muted);font-weight:500}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink)!important;padding:12px 22px;border-radius:999px;font-weight:500;text-decoration:none}
+.btn.line{background:transparent;color:var(--ink)!important;border:1px solid var(--line)}
+nav .links a.btn{color:var(--accent-ink)}
+/* hero */
+.hero{padding-block:64px 56px}
+.hero h1{font-size:clamp(40px,7vw,88px);font-weight:700;max-width:16ch}
+.hero .sub{color:var(--muted);font-size:20px;max-width:50ch;margin-top:22px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 32px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.facts div span{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.facts div b{font-weight:500}
+/* sections */
+.sec{padding-block:56px;border-top:1px solid var(--line)}
+.sec>h2{font-size:clamp(30px,4.5vw,48px);margin-bottom:36px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+.row h2{font-size:clamp(30px,4.5vw,48px)}
+/* case cards */
+.cases{display:grid;gap:28px}
+.case{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;text-decoration:none}
+.case:nth-child(even){grid-template-columns:1fr 1.25fr}
+.case:nth-child(even) .cover{order:2}
+.case:hover{border-color:var(--accent)}
+.case>*{min-width:0}
+.case h3{font-size:clamp(28px,3.4vw,40px)}
+.case .type{color:var(--muted);margin:8px 0 14px}
+.case .sum{margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;color:var(--muted)}
+.go{color:var(--accent);font-weight:500}
+.cover{border-radius:16px;overflow:hidden;line-height:0}
+/* mockups */
+.laptop{width:100%;max-width:640px}
+.laptop .scr{background:var(--mock);border:7px solid var(--mock);border-bottom-width:9px;border-radius:12px 12px 4px 4px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.laptop .scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.laptop .base{height:10px;background:linear-gradient(var(--line),var(--raise));border-radius:0 0 14px 14px;width:112%;margin-left:-6%}
+.phone{width:200px;flex:none}
+.phone .scr{background:var(--mock);border:7px solid var(--mock);border-radius:32px;overflow:hidden;aspect-ratio:390/844;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.phone .scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.phone .scr:before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:34%;height:14px;border-radius:10px;background:var(--mock);z-index:2}
+.combo{display:flex;align-items:flex-end;justify-content:center;gap:0;width:100%}
+.combo .laptop{max-width:430px}
+.combo .phone{width:120px;margin-left:-34px;margin-bottom:-8px}
+.typo{width:100%;min-height:240px;border-radius:12px;background:var(--mock);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:clamp(44px,8vw,84px);letter-spacing:-.04em;color:var(--accent)}
+.trio{display:flex;align-items:flex-end;justify-content:center;width:100%}
+.trio .phone{width:min(31%,150px);margin-left:-5%}
+.trio .phone:first-child{margin-left:0}
+.trio .phone:nth-child(2){margin-bottom:22px}
+.mini .trio .phone{width:min(31%,84px)}
+[data-full]{cursor:zoom-in}
+.hint{color:var(--muted);font-size:13px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(6,8,12,.92);overflow:auto;padding:56px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.lb[hidden]{display:none}
+.lb img{display:block;margin:0 auto;max-width:100%;width:auto;height:auto;border-radius:10px;background:#fff}
+.lb.mob img{max-width:min(100%,430px)}
+.lb button{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));background:#fff;color:#12151C;border:0;border-radius:999px;padding:10px 18px;font:500 15px var(--body);cursor:pointer}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 40px}
+.svc h4{font-size:22px;margin-bottom:6px}
+.svc p{color:var(--muted)}
+/* more work */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.mini{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.mini:hover{border-color:var(--accent)}
+.mini .cover{margin-bottom:16px;border-radius:12px}
+.mini h3{font-size:22px}
+.mini p{color:var(--muted);font-size:15px;margin-top:4px}
+/* project page */
+.crumb{padding-top:8px}
+.crumb a{color:var(--muted);text-decoration:none}
+.ph{padding-block:28px 32px}
+.ph h1{font-size:clamp(40px,7vw,84px);font-weight:700}
+.ph .type{color:var(--muted);font-size:20px;margin-top:14px;max-width:46ch}
+.hero-shot{border-radius:24px;overflow:hidden;border:1px solid var(--line);line-height:0}
+.hero-shot .laptop{max-width:860px}
+.hero-shot .combo .laptop{max-width:700px}
+.hero-shot .combo .phone{width:170px;margin-left:-60px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px;padding-block:48px;border-top:1px solid var(--line);align-items:start}
+.story h3{font-size:clamp(26px,3vw,34px)}
+.story p,.story li{color:var(--muted);max-width:60ch}
+.story ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.story .win{color:var(--ink);font-size:20px;line-height:1.5}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.shot{background:var(--raise);border:1px solid var(--line);border-radius:20px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:16px;min-width:0}
+.shot span{color:var(--muted);font-size:14px}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin-top:24px}
+.phones .shot{padding:24px 12px}
+.phones .phone{width:min(100%,190px)}
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:40px;border-top:1px solid var(--line)}
+.next a{text-decoration:none;color:var(--accent);font-weight:500;font-size:20px;font-family:var(--display)}
+/* contact */
+footer{padding-block:56px 72px;border-top:1px solid var(--line)}
+footer h2{font-size:clamp(32px,5vw,56px);margin-bottom:22px}
+footer .ct{display:grid;gap:6px;margin-bottom:24px}
+footer .ct span{color:var(--muted)}
+.about p{max-width:62ch;color:var(--muted);font-size:19px}
+.about p+p{margin-top:14px}
+@media (max-width:820px){
+ .case,.case:nth-child(even){grid-template-columns:1fr;padding:20px}
+ .case:nth-child(even) .cover{order:0}
+ .story{grid-template-columns:1fr;gap:16px}
+ .hero{padding-block:36px 40px}
+ .combo .phone{width:96px;margin-left:-26px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:center}
+.hero-grid h1{font-size:clamp(38px,5.2vw,76px)}
+#three{position:relative;height:clamp(340px,44vw,520px);touch-action:pan-y}
+#three canvas{display:block;width:100%!important;height:100%!important}
+#three[hidden]{display:none}
+.t-hint{position:absolute;left:0;right:0;bottom:-2px;text-align:center;pointer-events:none}
+.hero-grid.no3d{grid-template-columns:1fr}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}#three{height:360px}}
+.decs{display:grid;gap:clamp(56px,8vw,96px)}
+.dec{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,56px);align-items:center}
+.dec:nth-child(even){grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.dec:nth-child(even) .dtxt{order:2}
+.dec>*{min-width:0}
+.dnum{font-family:var(--display);color:var(--accent);font-size:15px;letter-spacing:.12em;margin-bottom:10px}
+.dtxt h3{font-size:clamp(26px,3vw,36px);margin-bottom:14px}
+.dtxt p:last-child{color:var(--muted);max-width:50ch}
+.dvis{border:1px solid var(--line);border-radius:24px;min-width:0;overflow:hidden;line-height:0}
+.dvis .laptop{flex:1 1 0;max-width:560px;min-width:0}
+.dvis.both .phone{width:clamp(96px,16%,150px);margin-left:-44px;margin-bottom:-6px}
+.dvis.ph1 .phone{width:min(48%,210px)}
+.dvis.ph2 .phone{width:min(44%,200px)}
+.dvis.ph3 .phone{width:min(31%,180px)}
+.dvis.ph2,.dvis.ph3,.dvis.ph1{align-items:center}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.sw{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sw i{display:block;height:96px}
+.sw div{padding:14px 16px;display:grid;gap:2px}
+.sw b{font-weight:500}
+.sw code{font:500 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent)}
+.sw span{color:var(--muted);font-size:14px}
+@media (max-width:820px){.dec,.dec:nth-child(even){grid-template-columns:1fr}.dec:nth-child(even) .dtxt{order:0}.dvis.both .phone{margin-left:-30px}}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.banner{margin-top:48px;background:var(--raise);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,64px) clamp(12px,4vw,48px) clamp(24px,4vw,48px);display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
+.banner .laptop{flex:0 1 580px;min-width:0;position:relative;z-index:1}
+.banner .phone{flex:none;width:clamp(76px,17%,170px);position:relative;z-index:2;margin-bottom:-6px}
+.banner .phone:first-child{margin-right:-5%}
+.banner .phone:last-child{margin-left:-5%}
+.banner .scr:hover img{object-position:top}
+.dec.wide{grid-template-columns:1fr;gap:28px}
+.dec.wide .dtxt{order:0;max-width:60ch}
+.dvis.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);align-items:start;justify-content:stretch}
+.dvis.grid .laptop{max-width:none}
+.dvis.grid .shot{display:grid;gap:10px;border:0;background:none;padding:0}
+.dvis.grid .shot:hover{transform:none;border-color:transparent}
+.dvis.grid .shot span{color:var(--muted);font-size:14px;text-align:center}
+@media (max-width:560px){.dvis.grid{grid-template-columns:1fr}}
+/* ---------- motion ---------- */
+#pg{position:fixed;top:0;left:0;right:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:40;pointer-events:none}
+.hero{position:relative}
+.hero-bg{position:absolute;inset:-40px -16px 0;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 80%,transparent),linear-gradient(90deg,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 22%,#000 80%,transparent),linear-gradient(90deg,#000 80%,transparent);mask-composite:intersect;z-index:-1;pointer-events:none}
+.hero-bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.28;background:var(--accent)}
+.hero-bg i:nth-child(1){width:320px;height:320px;right:6%;top:-40px}
+.hero-bg i:nth-child(2){width:220px;height:220px;right:28%;top:200px;opacity:.18}
+.hero-bg b{position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%)}
+.w{display:inline-block;vertical-align:top;padding-bottom:.2em;margin-bottom:-.1em}
+.w>span{display:inline-block}
+.marq{overflow:hidden;border-block:1px solid var(--line);margin-block:8px 0;padding-block:16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq div{display:flex;gap:44px;width:max-content;font-family:var(--display);font-size:clamp(20px,3vw,30px);font-weight:500;color:var(--muted)}
+.marq span:after{content:"\2726";color:var(--accent);margin-left:44px;font-size:.6em;vertical-align:middle}
+.marq:hover div{animation-play-state:paused}
+nav .links a:not(.btn){position:relative}
+nav .links a:not(.btn):after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav .links a:not(.btn):hover:after{transform:scaleX(1)}
+.btn{transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 35%,transparent)}
+.go{display:inline-block;transition:transform .3s}
+.case,.mini{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .35s}
+.case:hover,.mini:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,.25)}
+.case:hover .go{transform:translateX(8px)}
+.cover{transition:transform .25s ease-out;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.scr img{transition:object-position .9s ease}
+.laptop .scr:hover img,.phone .scr:hover img,.case:hover .scr img,.mini:hover .scr img{object-position:bottom;transition:object-position 7s ease-in-out}
+.shot{transition:transform .3s,border-color .25s}
+.shot:hover{transform:translateY(-4px);border-color:var(--accent)}
+.svc>div{transition:transform .3s}
+.svc>div:hover{transform:translateX(6px)}
+.svc>div h4{transition:color .25s}
+.svc>div:hover h4{color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){
+ .w>span{transform:translateY(112%);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+ .w{overflow:hidden}
+ .hero-bg i:nth-child(1){animation:drift 14s ease-in-out infinite alternate}
+ .hero-bg i:nth-child(2){animation:drift 11s ease-in-out infinite alternate-reverse}
+ .marq div{animation:marq 38s linear infinite}
+ .combo .phone,.trio .phone{animation:float 6s ease-in-out infinite}
+ .trio .phone:nth-child(2){animation-delay:-2s}
+ .trio .phone:nth-child(3){animation-delay:-4s}
+ .combo .phone{animation-delay:-1.5s}
+ .mini .trio .phone,.mini .combo .phone{animation-duration:7s}
+ #app.pin{animation:pagein .55s cubic-bezier(.2,.7,.2,1)}
+ .rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+ .rv.in{opacity:1;transform:none}
+ .lb:not([hidden]){animation:fade .25s}
+ .lb:not([hidden]) img{animation:pop .4s cubic-bezier(.2,.7,.2,1)}
+ .hero .sub,.hero .eyebrow{animation:pagein .9s .5s both}
+}
+@keyframes up{to{transform:none}}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-50px,40px) scale(1.2)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes pagein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- hero (type-led, soft grain glow) ---------- */
+html,body{overflow-x:clip}
+nav{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;position:relative;z-index:2}
+nav .brand{display:inline-flex;flex-direction:column;line-height:1.15;justify-self:start}
+nav .brand small{font:500 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+nav .nbtn{justify-self:end}
+@media (max-width:760px){nav{grid-template-columns:1fr auto}nav .links{grid-column:1/-1;order:3;gap:20px}}
+.hero{min-height:min(80vh,720px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:56px 88px}
+.hero h1{font-family:var(--serif);font-weight:900;font-variation-settings:"opsz" 144;font-size:clamp(58px,11.5vw,160px);line-height:.96;letter-spacing:-.035em;max-width:none;text-wrap:nowrap}
+@media (max-width:560px){.hero h1{text-wrap:balance}}
+.hero .sub{font-size:clamp(20px,2.4vw,30px);line-height:1.3;color:var(--ink);max-width:26ch;margin-top:26px;font-weight:400}
+.goto{display:inline-flex;align-items:center;gap:22px;margin-top:clamp(40px,7vw,72px);text-decoration:none;text-transform:uppercase;letter-spacing:.07em;font-weight:500;color:var(--muted);transition:color .25s}
+.goto .ring{display:grid;place-items:center;width:88px;height:88px;border:1.5px solid var(--ink);border-radius:50%;color:var(--ink);transition:background .3s,color .3s,transform .3s}
+.goto:hover{color:var(--ink)}
+.goto:hover .ring{background:var(--ink);color:var(--bg);transform:rotate(0) scale(1.05)}
+.goto .ring svg{transition:transform .3s}
+.goto:hover .ring svg{transform:translate(3px,3px)}
+.glow{position:absolute;left:50%;width:100vw;transform:translateX(-50%);top:-110px;bottom:0;z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 72%,transparent)}
+.glow i{position:absolute;border-radius:50%;filter:blur(34px);opacity:.55;-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent 100%);mask-image:radial-gradient(closest-side,#000 58%,transparent 100%)}
+.glow i:nth-child(1){width:clamp(360px,46vw,680px);aspect-ratio:1;left:max(4%,calc(50% - 300px));top:90px;background:radial-gradient(circle at 26% 72%,#D9FF6B 0,transparent 46%),radial-gradient(circle at 72% 28%,#7ED321 0,transparent 52%),radial-gradient(circle at 62% 76%,#B4EB2F 0,transparent 52%),radial-gradient(circle at 24% 28%,#EFFFA6 0,transparent 42%),radial-gradient(circle at 50% 50%,#3FA34D 0,transparent 42%)}
+.glow i:nth-child(2){width:clamp(420px,54vw,780px);aspect-ratio:1;right:-14%;top:-24%;background:radial-gradient(circle at 24% 76%,#A6E22E 0,transparent 52%),radial-gradient(circle at 62% 38%,#5FBF2A 0,transparent 55%),radial-gradient(circle at 78% 78%,#2E9E5B 0,transparent 48%)}
+.glow b{position:absolute;inset:0;opacity:.2;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@media (prefers-reduced-motion:no-preference){
+ .glow i:nth-child(1){animation:blob 16s ease-in-out infinite alternate}
+ .glow i:nth-child(2){animation:blob 20s ease-in-out infinite alternate-reverse}
+ .goto{animation:pagein .9s .7s both}
+ .hero .sub{animation:pagein .9s .45s both}
+}
+@keyframes blob{from{transform:translate(0,0) rotate(0) scale(1)}to{transform:translate(-26px,20px) rotate(14deg) scale(1.06)}}
+.mk{margin:0;display:block;background:#171819;line-height:0}
+.mk img{display:block;width:100%;height:auto}
+.mk[data-full]{cursor:zoom-in}
+.mk[data-full]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.dvis.grid{border:0;border-radius:0;overflow:visible}
+.dvis.grid .shot .mk{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.dvis.grid .shot{line-height:1.4}
+</style>
+</head>
+<body>
+
+<div id="pg" aria-hidden="true"></div>
+<div class="wrap">
+<nav>
+  <a class="brand" href="#home">Anis Umar<small>UI/UX designer</small></a>
+  <div class="links"><a href="#projects">Projects</a><a href="#work">All work</a><a href="#about">About</a></div>
+  <a class="btn nbtn" href="#contact">Get in touch</a>
+</nav>
+<div id="app"></div>
+<footer id="contact">
+  <h2>Let’s work together.</h2>
+  <div class="ct">
+    <p><span>Email</span> &nbsp; <a href="mailto:anisumar.n7@gmail.com">anisumar.n7@gmail.com</a></p>
+    <p><span>Phone</span> &nbsp; <a href="tel:+923135947852">+92 313 5947852</a></p>
+  </div>
+</footer>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-label="Full screen view"><button type="button" id="lbx">Close</button><img id="lbi" alt=""></div>
+
+<script>
+var P=[
+{id:"ez-keys",feat:1,title:"Ez Keys",type:"Property listing dashboard and mobile app",role:"Lead UI/UX designer",platform:"Web dashboards and mobile app",focus:"Real estate",tools:"Figma",scope:"UX flows, UI design, web dashboards, mobile app",tags:["Dashboard","Mobile app","Multi-role"],
+ sum:"One place for listing agents, showing agents, and sellers to manage showings and payments.",
+ ov:"Ez Keys connects listing agents with showing agents. I designed the product on web and mobile: the agent dashboards and the mobile app.",
+ ch:"Scheduling a showing involves listing agents, showing agents, and sellers, plus payments. Without one shared place, requests and updates get lost between calls and messages.",
+ goals:["Show each person the numbers and tasks that matter to their role first.","Keep requests, showings, chat, and payments in one flow instead of scattered tools.","Make web and mobile feel like the same product."],
+ dec:[
+  {t:"Key numbers first",p:"The dashboard opens with two bands, one for listing agent activity and one for showing agent activity. Each shows a large count, such as total showings or pending requests, with a short line underneath that leads to the full list. The mobile home screen uses the same cards, so an agent who moves between phone and desktop sees the same picture.",d:"ez-cover-d",m:["ez-m4"]},
+  {t:"Requests as expandable cards",p:"Every showing request is a collapsed row with the agent’s name and the date. Opening it reveals the address, dates, price, and message, along with the two actions that matter: accept as is, or accept with changes. Long lists stay easy to scan, and the decision sits right next to the details it depends on.",d:"ez-d3",m:["ez-m11"]},
+  {t:"List or calendar, one toggle",p:"Listing agent requests can be viewed as a list or on a calendar with a single toggle at the top. The calendar pairs a month picker with a day schedule, so an agent can pick a date and see its time slots without leaving the page.",d:"ez-d2",m:["ez-m6"]},
+  {t:"Request a showing, by feed or by map",p:"Showing agents can browse properties as a feed or on a map, with the same toggle on web and on mobile. People who think in lists and people who think in locations both get a starting point that fits.",d:"ez-d4",m:["ez-m5"]},
+  {t:"Negotiations you can follow, and chat in the flow",p:"Notifications are grouped under Negotiations, and each one carries a colored status label such as in progress or success, so an agent sees where each deal stands without opening it. Chat sits beside it: a conversation list, then a message screen with attachment and voice options.",m:["ez-m9","ez-m10","ez-m7"]},
+  {t:"Payments in plain view",p:"The payments area opens with the account balance and a table of transactions, with tabs for all transactions, received payments, and transferred payments. Statuses are color-coded so the eye finds what needs attention first.",d:"ez-d1",m:["ez-m8"]}
+ ],
+ pal:[["#081A51","Navy","Sidebar and headers"],["#005ECE","Blue","Tabs and primary actions"],["#CF3A59","Red","Badges and the accept-with-changes action"],["#BF6A00","Amber","Logo accent"]],
+ win:"Each person sees what matters to their role, and the most important numbers come first. A request, a showing, a conversation, and a payment live in one flow instead of scattered tools, so agents spend less time chasing status and more time on showings.",
+ d:[["ez-cover-d","Agent dashboard"],["ez-d1","Payment account"],["ez-d2","Listing agent requests, calendar"],["ez-d3","My listings"],["ez-d4","Request a showing, feed view"],["ez-d6","Request a showing, map view"],["ez-d5","Sign in"]],
+ m:[["ez-m1","Splash"],["ez-m2","Onboarding"],["ez-m3","Sign up"],["ez-m4","Home"],["ez-m5","Showings, map view"],["ez-m6","Listing calendar"],["ez-m11","Listing list view"],["ez-m10","Chat"],["ez-m7","Conversation"],["ez-m8","Payments"],["ez-m9","Notifications"]],
+ cover:{l:"ez-cover-d",p:["ez-m4"]}},
+{id:"muslim-matri",feat:1,title:"Muslim Matri",type:"Matrimonial app for Muslims",role:"Lead UI/UX designer",platform:"Mobile app",focus:"Consumer",tools:"Figma",scope:"UX flows, UI design, mobile app",tags:["Mobile app","Onboarding","Trust and safety"],
+ sum:"A calm, trustworthy app for finding a life partner.",
+ ov:"Muslim Matri is a matrimonial app. I designed the full mobile experience, from the first screen to chat.",
+ ch:"Finding a life partner is a personal decision. People need an app that feels respectful and trustworthy, keeps their details safe, and is simple enough to use every day.",
+ goals:["Make browsing feel calm and respectful, not like a game.","Build trust through verification and clear control over privacy.","Let a parent or guardian set up a profile on someone’s behalf."],
+ dec:[
+  {t:"One profile, one decision",p:"Each profile is a full-screen photo card with name, age, and city at the bottom. Swiping right likes and swiping left passes, with the card tilting and a clear star or cross confirming the action. Opening a profile shows the details one block at a time instead of all at once.",m:["mm-m4","mm-m19","mm-m9"]},
+  {t:"Trust built into the flow",p:"Email and phone verification appear as small dialogs over the Matches screen instead of on separate pages, so people never feel they have left what they were doing. A four-box code entry, a timer, and a clear verified message make each step feel safe.",m:["mm-v1","mm-v2","mm-v3"]},
+  {t:"Profiles that families can set up",p:"Setup begins by asking who the profile is for, with options such as father, mother, or guardian. Profile completion shows as a ring around the photo, so the next step is always visible.",m:["mm-m16","mm-m8"]},
+  {t:"Matches that lead somewhere",p:"When two people like each other, an It’s a Match screen offers two clear choices: send a message or keep swiping. Chat then follows a familiar pattern, with a list of conversations, a simple message screen, and an attachment sheet for camera, photos, documents, and location.",m:["mm-m5","mm-m7","mm-m13"]},
+  {t:"Notifications you can act on",p:"Match requests arrive with accept and decline buttons right inside the notification, so no extra screens are needed. Favorites are shown as large cards you can scroll through.",m:["mm-m14","mm-m10"]},
+  {t:"Control stays with the user",p:"Account settings offer private and public modes, hiding the profile photo, and notification control. A blocklist removes someone in one tap, and preference filters let people narrow their search by what matters to them.",m:["mm-m11","mm-m15","mm-m6"]}
+ ],
+ pal:[["#566D2E","Olive green","Brand and primary buttons"],["#DC9001","Amber","Calls to action"],["#AAB696","Sage","Supporting tone"],["#373737","Charcoal","Text"]],
+ win:"Each screen has one clear job, so browsing profiles feels calm instead of crowded. Verification steps build trust, and the settings and blocklist give users control over who can reach them.",
+ d:[],m:[["mm-m1","Splash"],["mm-m2","Login or sign up"],["mm-m3","Sign up"],["mm-m17","Enter OTP"],["mm-m4","Swipe right to like"],["mm-m19","Swipe left to pass"],["mm-m5","It’s a match"],["mm-m6","Filters"],["mm-m7","Chats"],["mm-m13","Chat attachments"],["mm-m8","My profile"],["mm-m16","Profile setup"],["mm-m9","Profile of a user"],["mm-m10","Favorites"],["mm-m14","Notifications"],["mm-m11","Account settings"],["mm-m15","Blocklist"]],
+ cover:{p:["mm-m4","mm-m5","mm-m9"]}},
+{id:"seo-tool-ui",feat:1,title:"SEO Tool UI",type:"Website credibility report, web tool",role:"Lead UI/UX designer",platform:"Web tool",focus:"SEO and web analytics",tools:"Figma",scope:"UX flows, UI design, dashboard, data visualization",tags:["Web tool","Reports","Data-heavy"],
+ sum:"A report that turns a long list of website checks into one score and five clear sections.",
+ ov:"SEO Tool UI is a web tool that reports how credible a website looks. I designed the report as part of a digital marketing portal for a medical practice: an overall score, followed by detailed pages for each area that feeds into it.",
+ ch:"A credibility check produces a lot of findings. If they all appear at once, the person reading the report cannot tell what matters or where to start.",
+ goals:["Give the answer first, as one overall score.","Explain what drives the score in five clear areas.","Turn findings into actions the reader can take next."],
+ dec:[
+  {t:"Start with the answer",p:"The overview opens with one large score and a progress chart over time, followed by five smaller scores, one per area. Below that, recommendations are ranked by impact, and a short What this means block explains the score in plain language.",d:"seo-d1"},
+  {t:"Proof shown as proof, and empty states that guide",p:"On the expertise page, credentials, certifications, and licenses appear as badges and logos instead of a list of names. Where nothing has been added yet, a designed empty state shows what is missing, so a blank section still tells the reader what to do.",d:"seo-d2"},
+  {t:"Trust at a glance",p:"Reviews appear as a distribution donut and a growth chart, with ratings from several review platforms side by side, followed by awards and media mentions. A reader can judge reputation in seconds and dig into any block they care about.",d:"seo-d3"},
+  {t:"Social proof, by platform",p:"Each social platform gets its own card with its key numbers, followed by a profile completeness checklist and recent activity. The page answers “how are we doing on each channel” before it answers anything else.",d:"seo-d4"},
+  {t:"Reliability, tracked over time",p:"Uptime, incident frequency, and client retention are shown as trends with the key figures on top, so reliability reads as a pattern across time and not a single number.",d:"seo-d5"},
+  {t:"Checklists that show progress",p:"Transparency is judged through a short checklist with a progress bar for each item, backed by charts for support response and policy compliance. A score can always be traced back to its cause.",d:"seo-d6"}
+ ],
+ pal:[["#3C83F6","Blue","Primary actions and charts"],["#22C55E","Green","Strong scores"],["#2093A7","Teal","Accents and headers"],["#F1A139","Amber","Items that need attention"]],
+ win:"The report leads with a single score and then lets the reader go deeper only where they choose to. Splitting the findings into five named areas turns a wall of data into a short list of things to improve.",
+ d:[["seo-d1","Overall score"],["seo-d2","Expertise and authority"],["seo-d3","Trust and reputation"],["seo-d4","Social proof"],["seo-d5","Reliability and performance"],["seo-d6","Transparency and professionalism"]],m:[],
+ cover:{l:"seo-cover"}},
+{id:"ikonnect",title:"iKonnect",type:"Registration flow and admin dashboard for medical billing software",role:"UI/UX designer",platform:"Web software",focus:"Healthcare",tags:["Dashboard","Onboarding","Healthcare"],
+ sum:"Registration, eligibility status, and an admin dashboard for medical billing software.",
+ ov:"iKonnect is medical billing software. I designed the account registration flow, the eligibility status list, and the admin dashboard.",
+ ch:"New practices must register before they can bill, and staff need to see where each insurance eligibility check stands. Both need to be fast and clear for busy people.",
+ des:["Account selection, practice information, personal information, and payment method steps.","A success confirmation at the end of each stage.","An eligibility status list.","Dashboard, tables, billing, and profile screens."],
+ win:"The long registration is split into short steps with clear confirmations, and the eligibility status list gives staff one place to see where each check stands.",
+ d:[["ik-d1","Dashboard"],["ik-d2","Tables"],["ik-d3","Billing"],["ik-d4","Profile"],["ik-d5","Account selection"],["ik-d6","Personal information"],["ik-d7","Practice information"],["ik-d8","Payment method"],["ik-d9","Success confirmation"],["ik-d10","Eligibility status list"]],m:[],
+ cover:{l:"ik-cover"}},
+{id:"33-percent-fund",title:"33 Percent Fund",type:"Financial investment website, desktop and mobile",role:"Lead UI/UX designer",platform:"Website, desktop and mobile",focus:"Finance",tags:["Website","Responsive","Finance"],
+ sum:"A trusted investment fund site that guides visitors to a real conversation.",
+ ov:"33 Percent Fund is a financial investment website. I designed desktop and mobile versions of the key pages, including home, about, investment strategies, resources, blog, FAQ, and contact.",
+ ch:"Visitors must trust a fund within seconds and know exactly what to do next, whether they are experienced investors or just starting.",
+ des:["A home page that moves from a clear headline to a short introduction and a final invitation to get started.","Page layouts for strategies, resources, blog, FAQ, and contact, built on the same system.","Matching mobile versions of the key pages.","A navy and white palette with one main action in each section."],
+ win:"Visitors are guided step by step from first impression to a real conversation or signup, with one clear action at each point. The consistent system makes desktop and mobile feel like the same trusted brand.",
+ d:[["fund-d1","Home"],["fund-d2","Investment strategies"],["fund-d3","Resources"],["fund-d4","Blog article"],["fund-d5","FAQ"],["fund-d6","About us"],["fund-d7","Contact us"]],
+ m:[["fund-m1","Home"],["fund-m2","Landing page"],["fund-m3","Investment strategies"],["fund-m4","Landing page"]],
+ cover:{l:"fund-cover",p:["fund-m1"]}},
+{id:"vibes",title:"Vibes Communications",type:"VoIP services website, desktop and mobile",role:"UI/UX designer",platform:"Website, desktop and mobile",focus:"Telecom",tags:["Website","Responsive"],
+ sum:"A marketing website for a VoIP phone service, with a page for each customer type.",
+ ov:"Vibes Communications offers VoIP phone services. I designed its marketing website with pages for each customer type, a blog, and the mobile versions.",
+ ch:"VoIP can feel technical. Businesses of different sizes need to quickly see which solution suits them.",
+ des:["A home page and separate pages for business phone system, enterprise, small business, startups, and product messaging.","A blog and article pages, plus Why Vibes and contact.","Mobile versions of the key pages."],
+ win:"Visitors can go straight to the page written for their business size, and every page shares the same bold headings and teal and navy colors, so the site feels like one brand.",
+ d:[["vb-d1","Business phone system"],["vb-d2","Enterprise solution"],["vb-d3","Blogs"],["vb-d4","Why Vibes"],["vb-d5","Startups"],["vb-d6","Small business solution"]],
+ m:[["vb-m1","Home"],["vb-m2","Business phone system"],["vb-m3","Blog article"],["vb-m4","Startups"]],
+ cover:{l:"vb-cover",p:["vb-m1"]}},
+{id:"daytask",title:"Daytask",type:"Task management mobile app",role:"UI/UX designer",platform:"Mobile app",focus:"Productivity",tags:["Mobile app"],
+ sum:"Tasks, schedule, and team chat in one mobile app.",
+ ov:"Daytask is a mobile app for managing tasks and team communication. I designed the screens from sign in to messaging.",
+ ch:"People lose track of work across notes and chats. The app needed to keep tasks, schedule, and conversations together without feeling heavy.",
+ des:["Sign in and create account.","Home screen, task details, and create new task.","Schedule and notifications.","Messages and chat.","Profile."],
+ win:"Tasks, schedule, and conversations sit one tap apart in the same navigation, so users can move from a task to the discussion about it without leaving the app.",
+ d:[],m:[["dt-m1","Sign in"],["dt-m2","Home"],["dt-m3","Create new task"],["dt-m4","Task details"],["dt-m5","Schedule"],["dt-m6","Messages"],["dt-m7","Chat"],["dt-m8","Notifications"],["dt-m9","Profile"]],
+ cover:{p:["dt-m2","dt-m4","dt-m5"]}}
+];
+var DEC={
+"ikonnect":[
+ {t:"Registration in short steps",p:"Registration is split into four steps: account selection, practice information, personal information, and payment method. Each step asks for one kind of information, so the process never feels like one long form.",d:["ik-d5","ik-d7","ik-d6","ik-d8"]},
+ {t:"A clear confirmation",p:"A success message closes each stage, so the person knows their information was received before moving on.",d:"ik-d9"},
+ {t:"Eligibility status in one list",p:"A single list shows where each eligibility check stands, so staff can see the status of every one without opening each record.",d:"ik-d10"},
+ {t:"One layout across the admin side",p:"The dashboard gives the overview, tables hold the records, and billing and profile have their own screens, all built on the same layout so the software feels familiar from screen to screen.",d:["ik-d1","ik-d2","ik-d3","ik-d4"]}],
+"33-percent-fund":[
+ {t:"A home page that guides",p:"The home page moves from a clear headline to a short introduction and a final invitation to get started, with one main action in each section.",d:"fund-d1",m:["fund-m1"]},
+ {t:"Pages built on one system",p:"Strategies, resources, the blog, and the FAQ share the same layout, spacing, and navy and white palette, so visitors always know where they are.",d:["fund-d2","fund-d3","fund-d4","fund-d5"]},
+ {t:"About and contact",p:"The about and contact pages keep the same structure, so reaching out feels like a natural next step.",d:["fund-d6","fund-d7"]},
+ {t:"Matching mobile versions",p:"The key pages have mobile versions that keep the same order and the same single action in each section.",m:["fund-m2","fund-m3","fund-m4"]}],
+"vibes":[
+ {t:"A page for each customer type",p:"Separate pages for business phone system, enterprise, small business, and startups let visitors go straight to the one written for their size.",d:["vb-d1","vb-d2","vb-d6","vb-d5"]},
+ {t:"Blog and Why Vibes",p:"A blog and a Why Vibes page support the decision with plain explanations.",d:["vb-d3","vb-d4"]},
+ {t:"Mobile versions",p:"The key pages have mobile versions with the same bold headings and teal and navy colors.",m:["vb-m1","vb-m2","vb-m4"]}],
+"daytask":[
+ {t:"Sign in, home, and new tasks",p:"People sign in and land on a home screen that shows their tasks, with a short create-task flow one tap away.",m:["dt-m1","dt-m2","dt-m3"]},
+ {t:"Task details, schedule, and notifications",p:"Task details, a schedule, and notifications keep work and time together in one place.",m:["dt-m4","dt-m5","dt-m8"]},
+ {t:"Messages and chat",p:"Messages and chat sit in the same navigation, so a conversation about a task is one tap away.",m:["dt-m6","dt-m7"]}]};
+P.forEach(function(p){if(DEC[p.id])p.dec=DEC[p.id]});
+var app=document.getElementById("app");
+function img(k,alt){return '<img src="img/'+k+'.webp" alt="'+alt+'" loading="lazy">'}
+function zoom(k,alt,mob){return ' data-full="'+k+'" data-alt="'+alt+'" data-mob="'+(mob?1:0)+'" role="button" tabindex="0" aria-label="View full screen: '+alt+'"'}
+function laptop(k,alt,z){return '<div class="laptop"><div class="scr"'+(z?zoom(k,alt,0):'')+'>'+img(k,alt)+'</div><div class="base"></div></div>'}
+function phone(k,alt,z){return '<div class="phone"><div class="scr"'+(z?zoom(k,alt,1):'')+'>'+img(k,alt)+'</div></div>'}
+function mk(name,alt,key,mob){var z=key?zoom(key,alt,mob):'';return '<figure class="mk"'+z+'><img src="img/'+name+'.webp" alt="'+alt+'" loading="lazy" decoding="async"></figure>'}
+function cover(p,z){var c=p.cover,t=p.title,key=c.l||c.p[0];return mk('mk-c-'+p.id,t+' mockup',z?key:null,!c.l)}
+function tags(p){return '<div class="tags">'+p.tags.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div>'}
+function caseCard(p){return '<a class="case" href="#'+p.id+'"><div class="cover">'+cover(p)+'</div><div><p class="eyebrow">Case study</p><h3 style="margin-top:10px">'+p.title+'</h3><p class="type">'+p.type+'</p><p class="sum">'+p.sum+'</p>'+tags(p)+'<span class="go">View case study →</span></div></a>'}
+function mini(p){return '<a class="mini" href="#'+p.id+'"><div class="cover">'+cover(p)+'</div><h3>'+p.title+'</h3><p>'+p.type+'</p></a>'}
+function words(t){return t.split(" ").map(function(w,i){return '<span class="w"><span style="animation-delay:'+(i*80+120)+'ms">'+w+'</span></span>'}).join(" ")}
+var SK=["Mobile apps","Dashboards","Websites","Web tools","Onboarding flows","Responsive design","Healthcare software","Design systems in Figma"];
+function marq(){var r=SK.map(function(x){return '<span>'+x+'</span>'}).join("");return '<div class="marq" aria-hidden="true"><div>'+r+r+'</div></div>'}
+function home(){
+ return '<header class="hero"><div class="glow" aria-hidden="true"><i></i><i></i><b></b></div><h1>'+words("ui/ux designer")+'</h1><p class="sub">designing apps, dashboards and websites that people can use without thinking.</p>'+
+ '<a class="goto" href="#projects"><span class="ring"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 8v10H8"/></svg></span><span>View projects</span></a></header>'+
+ '<section class="sec" id="projects"><div class="row"><h2>Case studies</h2><a class="btn line" href="#work">All work</a></div><div class="cases">'+P.filter(function(p){return p.feat}).map(caseCard).join('')+'</div></section>'+
+ '<section class="sec"><h2>What I do</h2><div class="svc">'+
+ [["Mobile app design","Onboarding, browsing, chat, and payments that feel simple on a small screen."],["Web app and dashboard design","Role-based dashboards and admin tools that put the most important numbers first."],["Reports and data-heavy tools","Long results turned into a clear score and a few ordered sections."],["Website design","Marketing sites with one clear action per section, on desktop and mobile."],["Registration and onboarding flows","Long sign-ups split into short steps with clear confirmations."],["Responsive design","Matching desktop and mobile versions that feel like one product."]].map(function(s){return '<div><h4>'+s[0]+'</h4><p>'+s[1]+'</p></div>'}).join('')+'</div></section>'+
+ '<section class="sec about" id="about"><h2 style="margin-bottom:24px;font-size:clamp(30px,4.5vw,48px)">About</h2><p>I’m Anis Umar, a UI/UX designer who turns complex products into simple, clear interfaces.</p><p>My work covers mobile apps, web tools, websites, and software. I design the flow first, then the screens, and keep desktop and mobile consistent.</p><div class="facts" style="margin-top:36px"><div><span>Role</span><b>UI/UX designer</b></div><div><span>Focus</span><b>Mobile apps, web tools, websites, software</b></div><div><span>Platforms</span><b>Web, mobile, responsive websites</b></div><div><span>Tools</span><b>Figma</b></div></div></section>'}
+function work(){
+ return '<div class="ph"><p class="eyebrow">Portfolio</p><h1 style="margin-top:12px">'+words("All work")+'</h1><p class="type">Every project, from apps to websites to software.</p></div>'+
+ '<section class="sec"><h2>Case studies</h2><div class="cases">'+P.filter(function(p){return p.feat}).map(caseCard).join('')+'</div></section>'+
+ '<section class="sec"><h2>More projects</h2><div class="grid">'+P.filter(function(p){return !p.feat}).map(mini).join('')+'</div></section>'}
+function decisions(p){if(!p.dec)return '';
+ var cap={};p.d.concat(p.m).forEach(function(x){cap[x[0]]=x[1]});
+ return '<section class="sec"><p class="eyebrow">How it works</p><h2 style="margin:10px 0 12px">Design decisions</h2><p class="hint" style="margin-bottom:40px;font-size:16px;max-width:60ch">The key choices behind the screens, and what each one does for the person using it.</p><div class="decs">'+
+  p.dec.map(function(x,i){var multi=Array.isArray(x.d),both=x.d&&x.m&&!multi;
+   var txt='<div class="dtxt"><p class="dnum">'+(i<9?'0':'')+(i+1)+'</p><h3>'+x.t+'</h3><p>'+x.p+'</p></div>';
+   if(multi)return '<div class="dec wide">'+txt+'<div class="dvis grid">'+x.d.map(function(k){return '<div class="shot">'+mk('mk-L-'+k,p.title+': '+(cap[k]||x.t),k,0)+'<span>'+(cap[k]||'')+'</span></div>'}).join('')+'</div></div>';
+   var key=x.d||(x.m.length===1?x.m[0]:null);
+   return '<div class="dec">'+txt+'<div class="dvis">'+mk('mk-'+p.id+'-'+(i+1),p.title+': '+x.t,key,!x.d)+'</div></div>'}).join('')+'</div></section>'}
+function palette(p){if(!p.pal)return '';
+ return '<section class="sec"><p class="eyebrow">Visual system</p><h2 style="margin:10px 0 12px">Colors</h2><p class="hint" style="margin-bottom:28px;font-size:16px">Sampled directly from the final screens.</p><div class="pal">'+p.pal.map(function(c){return '<div class="sw"><i style="background:'+c[0]+'"></i><div><b>'+c[1]+'</b><code>'+c[0]+'</code><span>'+c[2]+'</span></div></div>'}).join('')+'</div></section>'}
+function proj(p){var i=P.indexOf(p),n=P[(i+1)%P.length],pr=P[(i+P.length-1)%P.length];
+ return '<div class="crumb"><a href="#work">← All work</a></div>'+
+ '<div class="ph"><h1>'+words(p.title)+'</h1><p class="type">'+p.type+'</p><div class="facts"><div><span>Role</span><b>'+p.role+'</b></div><div><span>Platform</span><b>'+p.platform+'</b></div><div><span>Tools</span><b>'+(p.tools||'Figma')+'</b></div>'+(p.scope?'<div><span>Scope</span><b>'+p.scope+'</b></div>':'')+'</div></div>'+
+ '<div class="hero-shot">'+cover(p,1)+'</div>'+
+ '<section class="story"><h3>Overview</h3><p>'+p.ov+'</p></section>'+
+ '<section class="story"><h3>The challenge</h3><p>'+p.ch+'</p></section>'+
+ (p.goals?'<section class="story"><h3>Goals</h3><ul>'+p.goals.map(function(d){return '<li>'+d+'</li>'}).join('')+'</ul></section>':(p.dec?'':'<section class="story"><h3>What I designed</h3><ul>'+p.des.map(function(d){return '<li>'+d+'</li>'}).join('')+'</ul></section>'))+
+ decisions(p)+palette(p)+
+ '<section class="story"><h3>How my design improved it</h3><p class="win">'+p.win+'</p></section>'+
+ '<div class="next"><a href="#'+pr.id+'">← '+pr.title+'</a><a href="#'+n.id+'">'+n.title+' →</a></div>'}
+function render(){
+ var h=(location.hash||"#home").slice(1),html,after=null;
+ var p=P.filter(function(x){return x.id===h})[0];
+ if(p){html=proj(p);document.title=p.title+" – Anis Umar"}
+ else if(h==="work"){html=work();document.title="All work – Anis Umar"}
+ else{html=home();document.title="Anis Umar";if(h==="about"||h==="contact"||h==="projects")after=h}
+ app.innerHTML=html;
+ var el=after&&document.getElementById(after);
+ if(el)el.scrollIntoView();else if(h==="contact")document.getElementById("contact").scrollIntoView();else window.scrollTo(0,0);
+ afterRender();
+}
+var lb=document.getElementById("lb"),lbi=document.getElementById("lbi");
+function openLb(t){lbi.src="img/"+t.getAttribute("data-full")+".webp";lbi.alt=t.getAttribute("data-alt");lb.className="lb"+(t.getAttribute("data-mob")==="1"?" mob":"");lb.hidden=false;lb.scrollTop=0;document.getElementById("lbx").focus()}
+function closeLb(){lb.hidden=true;lbi.removeAttribute("src")}
+app.addEventListener("click",function(e){var t=e.target.closest("[data-full]");if(t)openLb(t)});
+app.addEventListener("keydown",function(e){var t=e.target.closest&&e.target.closest("[data-full]");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openLb(t)}});
+lb.addEventListener("click",function(e){if(e.target!==lbi)closeLb()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden)closeLb()});
+window.addEventListener("hashchange",function(){closeLb();render()});
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,io=null;
+
+function afterRender(){
+ app.classList.remove("pin");void app.offsetWidth;app.classList.add("pin");
+ if(RM||!("IntersectionObserver" in window))return;
+ if(io)io.disconnect();
+ io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(function(){t.classList.remove("rv","in");t.style.removeProperty("--d")},1400)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+ var sel=".sec>h2,.row,.case,.mini,.svc>div,.about p,.story,.shot,.next,.hero-shot,.facts>div,.ph .type,footer h2,footer .ct";
+ var seen=new Map();
+ [].forEach.call(app.querySelectorAll(sel),function(el){
+  var par=el.parentNode,n=seen.get(par)||0;seen.set(par,n+1);
+  el.style.setProperty("--d",Math.min(n,6)*0.08+"s");el.classList.add("rv");io.observe(el)});
+}
+(function(){
+ var pg=document.getElementById("pg");
+ function sp(){var h=document.documentElement.scrollHeight-innerHeight;pg.style.transform="scaleX("+(h>0?Math.min(1,scrollY/h):0)+")"}
+ if(!RM){addEventListener("scroll",sp,{passive:true});addEventListener("resize",sp)}
+ if(RM||!matchMedia("(pointer:fine)").matches)return;
+ document.addEventListener("pointermove",function(e){
+  var hb=e.target.closest&&e.target.closest(".hero");
+  if(hb){var r=hb.getBoundingClientRect();hb.style.setProperty("--mx",(e.clientX-r.left)+"px");hb.style.setProperty("--my",(e.clientY-r.top)+"px");var b=hb.querySelector(".hero-bg");if(b){b.style.setProperty("--mx",(e.clientX-r.left)+"px");b.style.setProperty("--my",(e.clientY-r.top)+"px")}}
+  var c=e.target.closest&&e.target.closest(".case .cover,.mini .cover");
+  if(c){var q=c.getBoundingClientRect(),x=(e.clientX-q.left)/q.width-.5,y=(e.clientY-q.top)/q.height-.5;c.style.setProperty("--ry",(x*10).toFixed(2)+"deg");c.style.setProperty("--rx",(-y*8).toFixed(2)+"deg")}
+ });
+ document.addEventListener("pointerout",function(e){var c=e.target.closest&&e.target.closest(".cover");if(c&&!c.contains(e.relatedTarget)){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
+})();
+render();
+</script>
+</body>
+</html>
