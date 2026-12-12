@@ -242,6 +242,13 @@ nav .brand{padding-block:6px}
 .steps h3{font-size:22px;margin:8px 0 6px;line-height:1.2}
 .steps p{color:var(--muted);margin:0;font-size:16px}
 footer .open{color:var(--muted);margin:0 0 16px}
+.proc{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.proc h3{font-size:24px;margin-bottom:10px;line-height:1.2}
+.proc>div>p{color:var(--muted);max-width:56ch;margin:0 0 24px}
+.pf{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.pf img{display:block;width:100%;height:auto}
+.pfs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+@media (max-width:900px){.proc{grid-template-columns:1fr;gap:56px}}
 </style>
 </head>
 <body>
@@ -306,7 +313,7 @@ var P=[
  win:"Each screen has one clear job, so browsing profiles feels calm instead of crowded. Verification steps build trust, and the settings and blocklist give users control over who can reach them.",
  d:[],m:[["mm-m1","Splash"],["mm-m2","Login or sign up"],["mm-m3","Sign up"],["mm-m17","Enter OTP"],["mm-m4","Swipe right to like"],["mm-m19","Swipe left to pass"],["mm-m5","It’s a match"],["mm-m6","Filters"],["mm-m7","Chats"],["mm-m13","Chat attachments"],["mm-m8","My profile"],["mm-m16","Profile setup"],["mm-m9","Profile of a user"],["mm-m10","Favorites"],["mm-m14","Notifications"],["mm-m11","Account settings"],["mm-m15","Blocklist"]],
  cover:{p:["mm-m4","mm-m5","mm-m9"]}},
-{id:"seo-tool-ui",ds:1,team:"6 people: me (design lead), 1 designer, 1 product owner, 2 developers, 1 data analyst",feat:1,title:"SEO Tool UI",type:"Website credibility report, web tool",role:"Lead UI/UX designer",platform:"Web tool",focus:"SEO and web analytics",tools:"Figma",scope:"UX flows, UI design, dashboard, data visualization",tags:["Web tool","Reports","Data-heavy"],
+{id:"seo-tool-ui",ds:1,proc:1,team:"6 people: me (design lead), 1 designer, 1 product owner, 2 developers, 1 data analyst",feat:1,title:"SEO Tool UI",type:"Website credibility report, web tool",role:"Lead UI/UX designer",platform:"Web tool",focus:"SEO and web analytics",tools:"Figma",scope:"UX flows, UI design, dashboard, data visualization",tags:["Web tool","Reports","Data-heavy"],
  sum:"A report that turns a long list of website checks into one score and five clear sections.",
  ov:"SEO Tool UI is a web tool that reports how credible a website looks. I designed the report as part of a digital marketing portal for a medical practice: an overall score, followed by detailed pages for each area that feeds into it.",
  ch:"A credibility check produces a lot of findings. If they all appear at once, the person reading the report cannot tell what matters or where to start.",
@@ -419,6 +426,11 @@ function dsys(p){if(!p.ds)return '';
  '<div class="facts" style="margin:0 0 36px;padding-top:0;border-top:0"><div><span>Core components</span><b>54</b></div><div><span>Product patterns</span><b>18</b></div><div><span>Accessibility target</span><b>AA</b></div></div>'+
  '<div class="pal">'+cols.map(function(c){return '<div class="sw"><i style="background:'+c[0]+'"></i><div><b>'+c[1]+'</b><code>'+c[0]+'</code><span>'+c[2]+'</span></div></div>'}).join('')+'</div>'+
  '<p style="margin-top:32px"><a class="btn line" href="https://true-plank-36001753.figma.site/#overview" target="_blank" rel="noopener">View the design system</a></p></section>'}
+function proc(p){if(!p.proc)return '';
+ var fig=function(n,alt,w,h){return '<figure class="pf"><img src="img/'+n+'.webp" alt="'+alt+'" width="'+w+'" height="'+h+'" loading="lazy" decoding="async"></figure>'};
+ return '<section class="sec"><p class="eyebrow">Process</p><h2 style="margin:10px 0 12px">What I tried first</h2><p class="hint" style="margin-bottom:36px;font-size:16px;max-width:62ch">Early directions that failed on usability and user experience were dropped. Client details are blurred.</p>'+
+ '<div class="proc"><div><h3>Rejected direction</h3><p>A standalone dashboard whose overview packed pie, donut, gauge and bar charts side by side, with the issues list far down the page. The charts competed for attention. It was rejected on usability and user experience.</p><div class="pfs">'+fig('proc-rej-1','Rejected overview with many chart widgets',451,700)+fig('proc-rej-2','Rejected overview, second variation',400,700)+fig('proc-rej-3','Rejected overview, third variation',400,700)+'</div></div>'+
+ '<div><h3>Final direction</h3><p>One overall score first, then five focused areas, then recommendations ranked by impact. Each area opens to its own page, so a person sees what drives the score and what to do about it.</p>'+fig('proc-final','Final overall credibility overview',811,900)+'</div></div></section>'}
 function proj(p){var i=P.indexOf(p),n=P[(i+1)%P.length],pr=P[(i+P.length-1)%P.length];
  return '<div class="crumb"><a href="#work">← All work</a></div>'+
  '<div class="ph"><h1>'+words(p.title)+'</h1><p class="type">'+p.type+'</p><div class="facts"><div><span>Role</span><b>'+p.role+'</b></div><div><span>Platform</span><b>'+p.platform+'</b></div><div><span>Team</span><b>'+p.team+'</b></div><div><span>Tools</span><b>'+(p.tools||'Figma')+'</b></div>'+(p.scope?'<div><span>Scope</span><b>'+p.scope+'</b></div>':'')+'</div></div>'+
@@ -426,7 +438,7 @@ function proj(p){var i=P.indexOf(p),n=P[(i+1)%P.length],pr=P[(i+P.length-1)%P.le
  '<section class="story"><h2>Overview</h2><p>'+p.ov+'</p></section>'+
  '<section class="story"><h2>The challenge</h2><p>'+p.ch+'</p></section>'+
  (p.goals?'<section class="story"><h2>Goals</h2><ul>'+p.goals.map(function(d){return '<li>'+d+'</li>'}).join('')+'</ul></section>':(p.dec?'':'<section class="story"><h2>What I designed</h2><ul>'+p.des.map(function(d){return '<li>'+d+'</li>'}).join('')+'</ul></section>'))+
- decisions(p)+palette(p)+dsys(p)+
+ proc(p)+decisions(p)+palette(p)+dsys(p)+
  '<section class="story"><h2>How my design improved it</h2><p class="win">'+p.win+'</p></section>'+
  '<div class="next"><a href="#'+pr.id+'">← '+pr.title+'</a><a href="#'+n.id+'">'+n.title+' →</a></div>'}
 var cur=null;
@@ -468,7 +480,7 @@ function afterRender(){
  if(RM||!("IntersectionObserver" in window))return;
  if(io)io.disconnect();
  io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(function(){t.classList.remove("rv","in");t.style.removeProperty("--d")},1400)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
- var sel=".sec>h2,.row,.case,.mini,.svc>div,.about p,.story,.shot,.next,.hero-shot,.facts>div,.ph .type,.exp,.steps li";
+ var sel=".sec>h2,.row,.case,.mini,.svc>div,.about p,.story,.shot,.next,.hero-shot,.facts>div,.ph .type,.exp,.steps li,.proc>div";
  var seen=new Map();
  [].forEach.call(app.querySelectorAll(sel),function(el){
   var par=el.parentNode,n=seen.get(par)||0;seen.set(par,n+1);
