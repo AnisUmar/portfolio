@@ -306,7 +306,7 @@ var P=[
  win:"Each screen has one clear job, so browsing profiles feels calm instead of crowded. Verification steps build trust, and the settings and blocklist give users control over who can reach them.",
  d:[],m:[["mm-m1","Splash"],["mm-m2","Login or sign up"],["mm-m3","Sign up"],["mm-m17","Enter OTP"],["mm-m4","Swipe right to like"],["mm-m19","Swipe left to pass"],["mm-m5","It’s a match"],["mm-m6","Filters"],["mm-m7","Chats"],["mm-m13","Chat attachments"],["mm-m8","My profile"],["mm-m16","Profile setup"],["mm-m9","Profile of a user"],["mm-m10","Favorites"],["mm-m14","Notifications"],["mm-m11","Account settings"],["mm-m15","Blocklist"]],
  cover:{p:["mm-m4","mm-m5","mm-m9"]}},
-{id:"seo-tool-ui",team:"6 people: me (design lead), 1 designer, 1 product owner, 2 developers, 1 data analyst",feat:1,title:"SEO Tool UI",type:"Website credibility report, web tool",role:"Lead UI/UX designer",platform:"Web tool",focus:"SEO and web analytics",tools:"Figma",scope:"UX flows, UI design, dashboard, data visualization",tags:["Web tool","Reports","Data-heavy"],
+{id:"seo-tool-ui",ds:1,team:"6 people: me (design lead), 1 designer, 1 product owner, 2 developers, 1 data analyst",feat:1,title:"SEO Tool UI",type:"Website credibility report, web tool",role:"Lead UI/UX designer",platform:"Web tool",focus:"SEO and web analytics",tools:"Figma",scope:"UX flows, UI design, dashboard, data visualization",tags:["Web tool","Reports","Data-heavy"],
  sum:"A report that turns a long list of website checks into one score and five clear sections.",
  ov:"SEO Tool UI is a web tool that reports how credible a website looks. I designed the report as part of a digital marketing portal for a medical practice: an overall score, followed by detailed pages for each area that feeds into it.",
  ch:"A credibility check produces a lot of findings. If they all appear at once, the person reading the report cannot tell what matters or where to start.",
@@ -410,8 +410,14 @@ function decisions(p){if(!p.dec)return '';
    if(multi)return '<div class="dec wide">'+txt+'<div class="dvis grid">'+x.d.map(function(k){return '<div class="shot">'+mk('mk-L-'+k,p.title+': '+(cap[k]||x.t),k,0)+'<span>'+(cap[k]||'')+'</span></div>'}).join('')+'</div></div>';
    var key=x.d||(x.m.length===1?x.m[0]:null);
    return '<div class="dec">'+txt+'<div class="dvis">'+mk('mk-'+p.id+'-'+(i+1),p.title+': '+x.t,key,!x.d)+'</div></div>'}).join('')+'</div></section>'}
-function palette(p){if(!p.pal)return '';
+function palette(p){if(!p.pal||p.ds)return '';
  return '<section class="sec"><p class="eyebrow">Visual system</p><h2 style="margin:10px 0 12px">Colors</h2><p class="hint" style="margin-bottom:28px;font-size:16px">Sampled directly from the final screens.</p><div class="pal">'+p.pal.map(function(c){return '<div class="sw"><i style="background:'+c[0]+'"></i><div><b>'+c[1]+'</b><code>'+c[0]+'</code><span>'+c[2]+'</span></div></div>'}).join('')+'</div></section>'}
+function dsys(p){if(!p.ds)return '';
+ var cols=[["#2463EB","Primary blue","Primary actions"],["#2C737D","Brand teal","Navigation"],["#A7D4DF","Header aqua","Header"],["#16A249","Success","Positive status"],["#F97415","Attention","Needs attention"],["#EF4343","Negative","Errors and drops"]];
+ return '<section class="sec"><p class="eyebrow">Design system</p><h2 style="margin:10px 0 12px">HMS Core Library</h2><p class="hint" style="margin-bottom:28px;font-size:16px;max-width:62ch">The Figma design system behind this tool: reusable components and styles for healthcare and performance products, built on a 4px spacing unit, Inter type and an AA accessibility target.</p>'+
+ '<div class="facts" style="margin:0 0 36px;padding-top:0;border-top:0"><div><span>Core components</span><b>54</b></div><div><span>Product patterns</span><b>18</b></div><div><span>Accessibility target</span><b>AA</b></div></div>'+
+ '<div class="pal">'+cols.map(function(c){return '<div class="sw"><i style="background:'+c[0]+'"></i><div><b>'+c[1]+'</b><code>'+c[0]+'</code><span>'+c[2]+'</span></div></div>'}).join('')+'</div>'+
+ '<p style="margin-top:32px"><a class="btn line" href="https://true-plank-36001753.figma.site/#overview" target="_blank" rel="noopener">View the design system</a></p></section>'}
 function proj(p){var i=P.indexOf(p),n=P[(i+1)%P.length],pr=P[(i+P.length-1)%P.length];
  return '<div class="crumb"><a href="#work">← All work</a></div>'+
  '<div class="ph"><h1>'+words(p.title)+'</h1><p class="type">'+p.type+'</p><div class="facts"><div><span>Role</span><b>'+p.role+'</b></div><div><span>Platform</span><b>'+p.platform+'</b></div><div><span>Team</span><b>'+p.team+'</b></div><div><span>Tools</span><b>'+(p.tools||'Figma')+'</b></div>'+(p.scope?'<div><span>Scope</span><b>'+p.scope+'</b></div>':'')+'</div></div>'+
@@ -419,7 +425,7 @@ function proj(p){var i=P.indexOf(p),n=P[(i+1)%P.length],pr=P[(i+P.length-1)%P.le
  '<section class="story"><h2>Overview</h2><p>'+p.ov+'</p></section>'+
  '<section class="story"><h2>The challenge</h2><p>'+p.ch+'</p></section>'+
  (p.goals?'<section class="story"><h2>Goals</h2><ul>'+p.goals.map(function(d){return '<li>'+d+'</li>'}).join('')+'</ul></section>':(p.dec?'':'<section class="story"><h2>What I designed</h2><ul>'+p.des.map(function(d){return '<li>'+d+'</li>'}).join('')+'</ul></section>'))+
- decisions(p)+palette(p)+
+ decisions(p)+palette(p)+dsys(p)+
  '<section class="story"><h2>How my design improved it</h2><p class="win">'+p.win+'</p></section>'+
  '<div class="next"><a href="#'+pr.id+'">← '+pr.title+'</a><a href="#'+n.id+'">'+n.title+' →</a></div>'}
 var cur=null;
